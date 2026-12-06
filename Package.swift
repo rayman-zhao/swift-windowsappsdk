@@ -33,7 +33,9 @@ let package = Package(
         .target(
             name: "CWinAppSDK",
             resources: [
-                .copy("nuget/bin/Microsoft.WindowsAppRuntime.Bootstrap.dll"),
+                // One folder per architecture: both bootstrap DLLs have the same name.
+                .copy("nuget/bin/x64"),
+                .copy("nuget/bin/arm64"),
             ],
             linkerSettings: linkerSettings
         ),
