@@ -55,6 +55,9 @@ function Restore-Nuget {
 
 function Get-WinMDInputs() {
     param(
+        # A null $Package turns the path below into ".packages\.\", which matches every winmd in the
+        # cache; the generator keeps the first definition it sees, so stale packages would win.
+        [Parameter(Mandatory = $true)]
         $Package
     )
     $Id = $Package.Id
@@ -103,19 +106,25 @@ function Invoke-SwiftWinRT() {
     }
 
     if ($Projections.Package) {
-        Get-WinMDInputs -Package $Package | ForEach-Object {
+        Get-WinMDInputs -Package $Projections.Package | ForEach-Object {
             $RspParams += "-input $($_.FullName)`n"
         }
     }
 
-    $Projections.Packages | ForEach-Object {
-        Get-WinMDInputs -Package $Package | ForEach-Object {
-            $RspParams += "-input $($_.FullName)`n"
+    # "packages" and "dependencies" are optional, and piping $null into ForEach-Object still runs
+    # its block once
+    if ($Projections.Packages) {
+        $Projections.Packages | ForEach-Object {
+            Get-WinMDInputs -Package $_ | ForEach-Object {
+                $RspParams += "-input $($_.FullName)`n"
+            }
         }
     }
-    $Projections.Dependencies | ForEach-Object {
-        Get-WinMDInputs -Package $Package | ForEach-Object {
-            $RspParams += "-input $($_.FullName)`n"
+    if ($Projections.Dependencies) {
+        $Projections.Dependencies | ForEach-Object {
+            Get-WinMDInputs -Package $_ | ForEach-Object {
+                $RspParams += "-input $($_.FullName)`n"
+            }
         }
     }
 
@@ -156,13 +165,14 @@ function Copy-PackageAssets {
     $ProjectName = $Projections.Project
     $ProjectDir = Join-Path $PSScriptRoot "Sources\C$ProjectName\nuget"
 
-    # copy dlls from runtimes\win-<arch>\native to vendor\bin\<arch>, for every architecture the app may run on
-    # (the bootstrap DLLs ship in the WindowsAppSDK.Foundation package, not Runtime)
+    # copy the bootstrap DLL from runtimes\win-<arch>\native to vendor\bin\<arch>, for every architecture
+    # the app may run on (it is the only DLL the package ships: Package.swift copies these folders whole)
+    # (the bootstrap DLL ships in the WindowsAppSDK.Foundation package, not Runtime)
     $FoundationPackage = $Projections.Dependencies | Where-Object { $_.Id -eq "Microsoft.WindowsAppSDK.Foundation" }
     $FoundationDir = Join-Path $PackagesDir "$($FoundationPackage.Id).$($FoundationPackage.Version)"
     foreach ($BinaryArch in @("x64", "arm64")) {
         $PackagesRuntimeDir = Join-Path $FoundationDir "runtimes\win-$BinaryArch\native"
-        $PackagesBinaries = Get-ChildItem -Path $PackagesRuntimeDir -Filter *.dll -Recurse
+        $PackagesBinaries = Get-ChildItem -Path $PackagesRuntimeDir -Filter Microsoft.WindowsAppRuntime.Bootstrap.dll -Recurse
 
         $ProjectBinaryDir = Join-Path $ProjectDir "bin\$BinaryArch"
         if (-not (Test-Path $ProjectBinaryDir)) {
