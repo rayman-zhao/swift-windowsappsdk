@@ -3366,9 +3366,16 @@ public final class InputFocusController : WinAppSDK.InputObject, @unchecked Send
       )
     }()
 
+    private lazy var _IInputFocusController3: __ABI_Microsoft_UI_Input.IInputFocusController3! = getInterfaceForCaching()
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.input.inputfocuscontroller.shouldshowkeyboardcues)
+    public var shouldShowKeyboardCues : Bool {
+        get { try! _IInputFocusController3.get_ShouldShowKeyboardCues() }
+    }
+
     deinit {
         _default = nil
         _IInputFocusController2 = nil
+        _IInputFocusController3 = nil
     }
 }
 
@@ -3481,6 +3488,23 @@ extension __ABI_Microsoft_UI_Input {
             _ = try perform(as: __x_ABI_CMicrosoft_CUI_CInput_CIInputFocusController2.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.remove_NavigateFocusRequested(pThis, token))
             }
+        }
+
+    }
+
+    private static let IID___x_ABI_CMicrosoft_CUI_CInput_CIInputFocusController3: WindowsFoundation.IID = .init(
+        Data1: 0xE8E82853, Data2: 0x46CE, Data3: 0x53B5, Data4: ( 0x90,0x29,0xA7,0x4D,0xAB,0xEA,0x9D,0x32 ) // E8E82853-46CE-53B5-9029-A74DABEA9D32
+    ) 
+
+    public class IInputFocusController3: WindowsFoundation.IInspectable, @unchecked Sendable {
+        override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CUI_CInput_CIInputFocusController3 }
+
+        public func get_ShouldShowKeyboardCues() throws -> Bool {
+            var value: boolean = 0
+            _ = try perform(as: __x_ABI_CMicrosoft_CUI_CInput_CIInputFocusController3.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_ShouldShowKeyboardCues(pThis, &value))
+            }
+            return .init(from: value)
         }
 
     }
@@ -6482,6 +6506,12 @@ public final class PointerPoint : WinRTClass, @unchecked Sendable {
         super.init(fromAbi)
     }
 
+    private static let _IPointerPointStatics: __ABI_Microsoft_UI_Input.IPointerPointStatics = try! RoGetActivationFactory("Microsoft.UI.Input.PointerPoint")
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.input.pointerpoint.getcurrentpoint)
+    public static func getCurrentPoint(_ pointerId: UInt32) throws -> PointerPoint! {
+        return try _IPointerPointStatics.GetCurrentPoint(pointerId)
+    }
+
     /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.input.pointerpoint.gettransformedpoint)
     public func getTransformedPoint(_ transform: AnyIPointerPointTransform!) throws -> PointerPoint! {
         try _default.GetTransformedPoint(transform)
@@ -6620,6 +6650,24 @@ extension __ABI_Microsoft_UI_Input {
                 let _transform = try! transformWrapper?.toABI { $0 }
                 _ = try perform(as: __x_ABI_CMicrosoft_CUI_CInput_CIPointerPoint.self) { pThis in
                     try CHECKED(pThis.pointee.lpVtbl.pointee.GetTransformedPoint(pThis, _transform, &resultAbi))
+                }
+            }
+            return __IMPL_Microsoft_UI_Input.PointerPointBridge.from(abi: result)
+        }
+
+    }
+
+    private static let IID___x_ABI_CMicrosoft_CUI_CInput_CIPointerPointStatics: WindowsFoundation.IID = .init(
+        Data1: 0x880D34C2, Data2: 0xACFD, Data3: 0x51D9, Data4: ( 0xB6,0x0A,0xB4,0x08,0xCE,0x17,0x59,0x0C ) // 880D34C2-ACFD-51D9-B60A-B408CE17590C
+    ) 
+
+    public class IPointerPointStatics: WindowsFoundation.IInspectable, @unchecked Sendable {
+        override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CUI_CInput_CIPointerPointStatics }
+
+        public func GetCurrentPoint(_ pointerId: UInt32) throws -> WinAppSDK.PointerPoint? {
+            let (result) = try ComPtrs.initialize { resultAbi in
+                _ = try perform(as: __x_ABI_CMicrosoft_CUI_CInput_CIPointerPointStatics.self) { pThis in
+                    try CHECKED(pThis.pointee.lpVtbl.pointee.GetCurrentPoint(pThis, pointerId, &resultAbi))
                 }
             }
             return __IMPL_Microsoft_UI_Input.PointerPointBridge.from(abi: result)

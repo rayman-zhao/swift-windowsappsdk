@@ -35,6 +35,249 @@ extension WinAppSDK.RuntimeCompatibilityChange {
     public static var none : WinAppSDK.RuntimeCompatibilityChange {
         __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_None
     }
+    public static var itemTemplateWrapper_RecyclePoolLeak : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_ItemTemplateWrapper_RecyclePoolLeak
+    }
+    public static var animation_FixImplicitHideAnimationCrash : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_Animation_FixImplicitHideAnimationCrash
+    }
+    public static var titleBar_ContentDragRegions : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_TitleBar_ContentDragRegions
+    }
+    public static var popup_WindowedPopupOverrideScale : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_Popup_WindowedPopupOverrideScale
+    }
+    public static var uiAffinityReleaseQueue_PauseDispatchDuringCleanup : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_UIAffinityReleaseQueue_PauseDispatchDuringCleanup
+    }
+    public static var getModuleHandle_FixAmbiguousModuleLookup : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_GetModuleHandle_FixAmbiguousModuleLookup
+    }
+    public static var packageManager_FixCrash : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_PackageManager_FixCrash
+    }
+    public static var modelInitialization_GetReadyStateAvailabilityGuard : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_ModelInitialization_GetReadyStateAvailabilityGuard
+    }
+    public static var windowsML_MultiEpPerPackage : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_WindowsML_MultiEpPerPackage
+    }
+    public static var languageModelInsights_GetPartialResultLatency : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_LanguageModelInsights_GetPartialResultLatency
+    }
+    public static var windowsML_FrameworkEpEnumeration : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_WindowsML_FrameworkEpEnumeration
+    }
+    public static var windowsML_EpSelectionMode : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_WindowsML_EpSelectionMode
+    }
+    public static var uniformGridLayout_GetItemsPerLineDivideByZero : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_UniformGridLayout_GetItemsPerLineDivideByZero
+    }
+    public static var applicationData_GetForUnpackaged : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_ApplicationData_GetForUnpackaged
+    }
+    public static var inputPointerSource_PointerCancelCrashFix : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_InputPointerSource_PointerCancelCrashFix
+    }
+    public static var renderTargetBitmap_PreCommitCrashOnTreeLeave : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_RenderTargetBitmap_PreCommitCrashOnTreeLeave
+    }
+    public static var scrollView_HideIndicatorsTimerUseAfterFree : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_ScrollView_HideIndicatorsTimerUseAfterFree
+    }
+    public static var themeSettings_OffThreadDestructorFix : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_ThemeSettings_OffThreadDestructorFix
+    }
+    public static var mrtCore_SparsePackagedPriFallback : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_MRTCore_SparsePackagedPriFallback
+    }
+    public static var getPeerPrivate_UseAfterFree : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_GetPeerPrivate_UseAfterFree
+    }
+    public static var windowsMLFlatCCatalog_CallbackStringOwnership : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_WindowsMLFlatCCatalog_CallbackStringOwnership
+    }
+    public static var windowsML_ComRundownFix : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_WindowsML_ComRundownFix
+    }
+    public static var windowsML_ComInitializationFix : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_WindowsML_ComInitializationFix
+    }
+    public static var cpopupRoot_ReplayPointerUpdateCrash : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_CPopupRoot_ReplayPointerUpdateCrash
+    }
+    public static var xamlIslandRoot_UiaTeardownReentrancyCrash : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_XamlIslandRoot_UiaTeardownReentrancyCrash
+    }
+    public static var modernCollectionBasePanel_StaleViewportAnchorRecycle : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_ModernCollectionBasePanel_StaleViewportAnchorRecycle
+    }
+    public static var popup_RemoveChildIdempotentWhenClosing : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_Popup_RemoveChildIdempotentWhenClosing
+    }
+    public static var uiaWindow_PauseNewDispatchOnDisconnectProviders : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_UIAWindow_PauseNewDispatchOnDisconnectProviders
+    }
+    public static var cascadingMenuHelper_DelayOpenTimerTickAfterUnload : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_CascadingMenuHelper_DelayOpenTimerTickAfterUnload
+    }
+    public static var acrylicBrush_InitializePropertyInMarkup : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_AcrylicBrush_InitializePropertyInMarkup
+    }
+    public static var xaml_ReserveVectorSpace : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_Xaml_ReserveVectorSpace
+    }
+    public static var xamlUICommand_LightweightBindings : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_XamlUICommand_LightweightBindings
+    }
+    public static var xaml_DefaultStyleOptimizations : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_Xaml_DefaultStyleOptimizations
+    }
+    public static var xaml_ThemeResourceUseResourceKeys : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_Xaml_ThemeResourceUseResourceKeys
+    }
+    public static var xaml_FasterResourceDictionary : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_Xaml_FasterResourceDictionary
+    }
+    public static var xaml_CachedTypeChecks : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_Xaml_CachedTypeChecks
+    }
+    public static var xaml_FasterXbfIntLoading : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_Xaml_FasterXbfIntLoading
+    }
+    public static var xaml_ActivationFactoryFastPaths : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_Xaml_ActivationFactoryFastPaths
+    }
+    public static var xamlUICommand_SkipEmptyKeyboardAcceleratorBinding : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_XamlUICommand_SkipEmptyKeyboardAcceleratorBinding
+    }
+    public static var xaml_ReduceThemeResourceLookupHashing : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_Xaml_ReduceThemeResourceLookupHashing
+    }
+    public static var refreshRateInfo_RemovePowerNotification : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_RefreshRateInfo_RemovePowerNotification
+    }
+    public static var applicationData_GetForUnpackaged_LocalSettings : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_ApplicationData_GetForUnpackaged_LocalSettings
+    }
+    public static var customMetadataTypes_InvalidateUseAfterFree : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_CustomMetadataTypes_InvalidateUseAfterFree
+    }
+    public static var cpopup_OpenSetFocusReentrancy : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_CPopup_OpenSetFocusReentrancy
+    }
+    public static var mediaPlayerPresenter_DeviceLostCrash : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_MediaPlayerPresenter_DeviceLostCrash
+    }
+    public static var hwBuildGlyphRunTextures_DeviceGuardScope : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_HWBuildGlyphRunTextures_DeviceGuardScope
+    }
+    public static var focusRectManager_FindFocusRectHostCrash : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_FocusRectManager_FindFocusRectHostCrash
+    }
+    public static var xaml_EagerDeviceRemovedEventRegistration : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_Xaml_EagerDeviceRemovedEventRegistration
+    }
+    public static var xamlSettings_OptionalChangesApi : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_XamlSettings_OptionalChangesApi
+    }
+    public static var universalBGTask_RunCrash : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_UniversalBGTask_RunCrash
+    }
+    public static var xaml_OptimizedCommandBarInitialization : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_Xaml_OptimizedCommandBarInitialization
+    }
+    public static var flyout_SidePlacementFlipUpAlignmentFix : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_Flyout_SidePlacementFlipUpAlignmentFix
+    }
+    public static var languageModel_StructuredJsonOutput : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_LanguageModel_StructuredJsonOutput
+    }
+    public static var xaml_OptimizedCommandBarFlyoutUpdateCommands : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_Xaml_OptimizedCommandBarFlyoutUpdateCommands
+    }
+    public static var xamlInit_GetMuxVersionCompileTime : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_XamlInit_GetMuxVersionCompileTime
+    }
+    public static var xaml_IconNoGridOptimization : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_Xaml_IconNoGridOptimization
+    }
+    public static var uniformGridLayoutFlowLayout_OnItemsChangedNullLayoutStateCrash : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_UniformGridLayoutFlowLayout_OnItemsChangedNullLayoutStateCrash
+    }
+    public static var xaml_DeferStylePropertySetters : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_Xaml_DeferStylePropertySetters
+    }
+    public static var xaml_LoadDeferredResourceOptimization : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_Xaml_LoadDeferredResourceOptimization
+    }
+    public static var xaml_DeferContextFlyoutInit : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_Xaml_DeferContextFlyoutInit
+    }
+    public static var xaml_DelayApplyStylesAfterCreationComplete : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_Xaml_DelayApplyStylesAfterCreationComplete
+    }
+    public static var xaml_ReserveTrackerCollectionSpace : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_Xaml_ReserveTrackerCollectionSpace
+    }
+    public static var windowsML_ExecutionProviderEnumerationUpdate : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_WindowsML_ExecutionProviderEnumerationUpdate
+    }
+    public static var compositionEngine_API : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_CompositionEngine_API
+    }
+    public static var windowsServices_GetKeyboardModifiersStateRace : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_WindowsServices_GetKeyboardModifiersStateRace
+    }
+    public static var videoSuperResolution_HardwareDetection : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_VideoSuperResolution_HardwareDetection
+    }
+    public static var inputPointerSource_DepartingScrollInputCrashFix : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_InputPointerSource_DepartingScrollInputCrashFix
+    }
+    public static var storagePickers_RestoreFocusAfterDialogCloses : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_StoragePickers_RestoreFocusAfterDialogCloses
+    }
+    public static var resourceManager_RestoreDefaultFallbackPath : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_ResourceManager_RestoreDefaultFallbackPath
+    }
+    public static var inputPointerSource_OSHaptics : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_InputPointerSource_OSHaptics
+    }
+    public static var windowsAppRuntime_BaseDirectoryIsolation : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_WindowsAppRuntime_BaseDirectoryIsolation
+    }
+    public static var appContentSearchNewAPI_LafCheck : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_AppContentSearchNewAPI_LafCheck
+    }
+    public static var languageModel_LanguageDetectionStatus : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_LanguageModel_LanguageDetectionStatus
+    }
+    public static var pointerInputProcessor_ReleaseCaptureOnDisposedIsland : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_PointerInputProcessor_ReleaseCaptureOnDisposedIsland
+    }
+    public static var navigationView_UpdatePaneLayoutNegativeMaxHeight : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_NavigationView_UpdatePaneLayoutNegativeMaxHeight
+    }
+    public static var pointerPositionPropertySet_UpdateWhilePressed : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_PointerPositionPropertySet_UpdateWhilePressed
+    }
+    public static var navigationViewItem_DeferredFlyoutShowStaleState : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_NavigationViewItem_DeferredFlyoutShowStaleState
+    }
+    public static var keyboardAccelerator_OemKeyNoFailFast : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_KeyboardAccelerator_OemKeyNoFailFast
+    }
+    public static var windowsXamlManager_ActivationFactoryCacheResetRace : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_WindowsXamlManager_ActivationFactoryCacheResetRace
+    }
+    public static var commandBar_SpuriousOverflowButtonAtFractionalScale : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_CommandBar_SpuriousOverflowButtonAtFractionalScale
+    }
+    public static var compositionEngine_SwitcherSeptemberFixes : WinAppSDK.RuntimeCompatibilityChange {
+        __x_ABI_CMicrosoft_CWindows_CApplicationModel_CWindowsAppRuntime_CRuntimeCompatibilityChange_CompositionEngine_SwitcherSeptemberFixes
+    }
 }
 extension WinAppSDK.RuntimeCompatibilityChange: @retroactive Hashable, @retroactive Codable, @retroactive @unchecked Sendable {}
 

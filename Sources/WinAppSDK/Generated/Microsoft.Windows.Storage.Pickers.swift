@@ -113,8 +113,45 @@ public final class FileOpenPicker : WinRTClass, @unchecked Sendable {
         set { try! _default.put_ViewMode(newValue) }
     }
 
+    private lazy var _IFileOpenPicker2: __ABI_Microsoft_Windows_Storage_Pickers.IFileOpenPicker2! = getInterfaceForCaching()
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.windows.storage.pickers.fileopenpicker.filetypechoices)
+    public var fileTypeChoices : WindowsFoundation.AnyIMap<String, WindowsFoundation.AnyIVector<String>?>! {
+        get { try! _IFileOpenPicker2.get_FileTypeChoices() }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.windows.storage.pickers.fileopenpicker.initialfiletypeindex)
+    public var initialFileTypeIndex : Int32 {
+        get { try! _IFileOpenPicker2.get_InitialFileTypeIndex() }
+        set { try! _IFileOpenPicker2.put_InitialFileTypeIndex(newValue) }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.windows.storage.pickers.fileopenpicker.settingsidentifier)
+    public var settingsIdentifier : String {
+        get { try! _IFileOpenPicker2.get_SettingsIdentifier() }
+        set { try! _IFileOpenPicker2.put_SettingsIdentifier(newValue) }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.windows.storage.pickers.fileopenpicker.suggestedfolder)
+    public var suggestedFolder : String {
+        get { try! _IFileOpenPicker2.get_SuggestedFolder() }
+        set { try! _IFileOpenPicker2.put_SuggestedFolder(newValue) }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.windows.storage.pickers.fileopenpicker.suggestedstartfolder)
+    public var suggestedStartFolder : String {
+        get { try! _IFileOpenPicker2.get_SuggestedStartFolder() }
+        set { try! _IFileOpenPicker2.put_SuggestedStartFolder(newValue) }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.windows.storage.pickers.fileopenpicker.title)
+    public var title : String {
+        get { try! _IFileOpenPicker2.get_Title() }
+        set { try! _IFileOpenPicker2.put_Title(newValue) }
+    }
+
     deinit {
         _default = nil
+        _IFileOpenPicker2 = nil
     }
 }
 
@@ -223,6 +260,110 @@ extension __ABI_Microsoft_Windows_Storage_Pickers {
 
     }
 
+    private static let IID___x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFileOpenPicker2: WindowsFoundation.IID = .init(
+        Data1: 0xB77A4106, Data2: 0x895B, Data3: 0x5AF9, Data4: ( 0x91,0xC3,0x93,0xE5,0xB0,0x58,0x70,0x6C ) // B77A4106-895B-5AF9-91C3-93E5B058706C
+    ) 
+
+    public class IFileOpenPicker2: WindowsFoundation.IInspectable, @unchecked Sendable {
+        override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFileOpenPicker2 }
+
+        public func get_Title() throws -> String {
+            var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
+            _ = try perform(as: __x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFileOpenPicker2.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_Title(pThis, &value))
+            }
+            return .init(from: value)
+        }
+
+        public func put_Title(_ value: String) throws {
+            let _value = try! HString(value)
+            _ = try perform(as: __x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFileOpenPicker2.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.put_Title(pThis, _value.get()))
+            }
+        }
+
+        public func get_SettingsIdentifier() throws -> String {
+            var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
+            _ = try perform(as: __x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFileOpenPicker2.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_SettingsIdentifier(pThis, &value))
+            }
+            return .init(from: value)
+        }
+
+        public func put_SettingsIdentifier(_ value: String) throws {
+            let _value = try! HString(value)
+            _ = try perform(as: __x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFileOpenPicker2.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.put_SettingsIdentifier(pThis, _value.get()))
+            }
+        }
+
+        public func get_FileTypeChoices() throws -> WindowsFoundation.AnyIMap<String, WindowsFoundation.AnyIVector<String>?>? {
+            let (value) = try ComPtrs.initialize { valueAbi in
+                _ = try perform(as: __x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFileOpenPicker2.self) { pThis in
+                    try CHECKED(pThis.pointee.lpVtbl.pointee.get_FileTypeChoices(pThis, &valueAbi))
+                }
+            }
+            return WinAppSDK.__x_ABI_C__FIMap_2_HSTRING___x_ABI_C__FIVector_1_HSTRINGWrapper.unwrapFrom(abi: value)
+        }
+
+        public func get_InitialFileTypeIndex() throws -> Int32 {
+            var value: INT32 = 0
+            _ = try perform(as: __x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFileOpenPicker2.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_InitialFileTypeIndex(pThis, &value))
+            }
+            return value
+        }
+
+        public func put_InitialFileTypeIndex(_ value: Int32) throws {
+            _ = try perform(as: __x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFileOpenPicker2.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.put_InitialFileTypeIndex(pThis, value))
+            }
+        }
+
+        public func get_SuggestedFolder() throws -> String {
+            var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
+            _ = try perform(as: __x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFileOpenPicker2.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_SuggestedFolder(pThis, &value))
+            }
+            return .init(from: value)
+        }
+
+        public func put_SuggestedFolder(_ value: String) throws {
+            let _value = try! HString(value)
+            _ = try perform(as: __x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFileOpenPicker2.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.put_SuggestedFolder(pThis, _value.get()))
+            }
+        }
+
+        public func get_SuggestedStartFolder() throws -> String {
+            var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
+            _ = try perform(as: __x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFileOpenPicker2.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_SuggestedStartFolder(pThis, &value))
+            }
+            return .init(from: value)
+        }
+
+        public func put_SuggestedStartFolder(_ value: String) throws {
+            let _value = try! HString(value)
+            _ = try perform(as: __x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFileOpenPicker2.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.put_SuggestedStartFolder(pThis, _value.get()))
+            }
+        }
+
+    }
+
     private static let IID___x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFileOpenPickerFactory: WindowsFoundation.IID = .init(
         Data1: 0x315E86D7, Data2: 0xD7A2, Data3: 0x5D81, Data4: ( 0xB3,0x79,0x7A,0xF7,0x82,0x07,0xB1,0xAF ) // 315E86D7-D7A2-5D81-B379-7AF78207B1AF
     ) 
@@ -307,8 +448,40 @@ public final class FileSavePicker : WinRTClass, @unchecked Sendable {
         set { try! _default.put_SuggestedStartLocation(newValue) }
     }
 
+    private lazy var _IFileSavePicker2: __ABI_Microsoft_Windows_Storage_Pickers.IFileSavePicker2! = getInterfaceForCaching()
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.windows.storage.pickers.filesavepicker.initialfiletypeindex)
+    public var initialFileTypeIndex : Int32 {
+        get { try! _IFileSavePicker2.get_InitialFileTypeIndex() }
+        set { try! _IFileSavePicker2.put_InitialFileTypeIndex(newValue) }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.windows.storage.pickers.filesavepicker.settingsidentifier)
+    public var settingsIdentifier : String {
+        get { try! _IFileSavePicker2.get_SettingsIdentifier() }
+        set { try! _IFileSavePicker2.put_SettingsIdentifier(newValue) }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.windows.storage.pickers.filesavepicker.showoverwriteprompt)
+    public var showOverwritePrompt : Bool {
+        get { try! _IFileSavePicker2.get_ShowOverwritePrompt() }
+        set { try! _IFileSavePicker2.put_ShowOverwritePrompt(newValue) }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.windows.storage.pickers.filesavepicker.suggestedstartfolder)
+    public var suggestedStartFolder : String {
+        get { try! _IFileSavePicker2.get_SuggestedStartFolder() }
+        set { try! _IFileSavePicker2.put_SuggestedStartFolder(newValue) }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.windows.storage.pickers.filesavepicker.title)
+    public var title : String {
+        get { try! _IFileSavePicker2.get_Title() }
+        set { try! _IFileSavePicker2.put_Title(newValue) }
+    }
+
     deinit {
         _default = nil
+        _IFileSavePicker2 = nil
     }
 }
 
@@ -448,6 +621,97 @@ extension __ABI_Microsoft_Windows_Storage_Pickers {
 
     }
 
+    private static let IID___x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFileSavePicker2: WindowsFoundation.IID = .init(
+        Data1: 0xA18FEBA7, Data2: 0x3FBC, Data3: 0x5ECB, Data4: ( 0x96,0x93,0xBA,0x87,0x6A,0x9C,0x0C,0x27 ) // A18FEBA7-3FBC-5ECB-9693-BA876A9C0C27
+    ) 
+
+    public class IFileSavePicker2: WindowsFoundation.IInspectable, @unchecked Sendable {
+        override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFileSavePicker2 }
+
+        public func get_Title() throws -> String {
+            var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
+            _ = try perform(as: __x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFileSavePicker2.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_Title(pThis, &value))
+            }
+            return .init(from: value)
+        }
+
+        public func put_Title(_ value: String) throws {
+            let _value = try! HString(value)
+            _ = try perform(as: __x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFileSavePicker2.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.put_Title(pThis, _value.get()))
+            }
+        }
+
+        public func get_SettingsIdentifier() throws -> String {
+            var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
+            _ = try perform(as: __x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFileSavePicker2.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_SettingsIdentifier(pThis, &value))
+            }
+            return .init(from: value)
+        }
+
+        public func put_SettingsIdentifier(_ value: String) throws {
+            let _value = try! HString(value)
+            _ = try perform(as: __x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFileSavePicker2.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.put_SettingsIdentifier(pThis, _value.get()))
+            }
+        }
+
+        public func get_InitialFileTypeIndex() throws -> Int32 {
+            var value: INT32 = 0
+            _ = try perform(as: __x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFileSavePicker2.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_InitialFileTypeIndex(pThis, &value))
+            }
+            return value
+        }
+
+        public func put_InitialFileTypeIndex(_ value: Int32) throws {
+            _ = try perform(as: __x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFileSavePicker2.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.put_InitialFileTypeIndex(pThis, value))
+            }
+        }
+
+        public func get_SuggestedStartFolder() throws -> String {
+            var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
+            _ = try perform(as: __x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFileSavePicker2.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_SuggestedStartFolder(pThis, &value))
+            }
+            return .init(from: value)
+        }
+
+        public func put_SuggestedStartFolder(_ value: String) throws {
+            let _value = try! HString(value)
+            _ = try perform(as: __x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFileSavePicker2.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.put_SuggestedStartFolder(pThis, _value.get()))
+            }
+        }
+
+        public func get_ShowOverwritePrompt() throws -> Bool {
+            var value: boolean = 0
+            _ = try perform(as: __x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFileSavePicker2.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_ShowOverwritePrompt(pThis, &value))
+            }
+            return .init(from: value)
+        }
+
+        public func put_ShowOverwritePrompt(_ value: Bool) throws {
+            _ = try perform(as: __x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFileSavePicker2.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.put_ShowOverwritePrompt(pThis, .init(from: value)))
+            }
+        }
+
+    }
+
     private static let IID___x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFileSavePickerFactory: WindowsFoundation.IID = .init(
         Data1: 0x2E256696, Data2: 0x30B6, Data3: 0x5A05, Data4: ( 0xA8,0xF5,0xC7,0x52,0xDB,0x6D,0xD2,0x68 ) // 2E256696-30B6-5A05-A8F5-C752DB6DD268
     ) 
@@ -515,8 +779,39 @@ public final class FolderPicker : WinRTClass, @unchecked Sendable {
         set { try! _default.put_ViewMode(newValue) }
     }
 
+    private lazy var _IFolderPicker2: __ABI_Microsoft_Windows_Storage_Pickers.IFolderPicker2! = getInterfaceForCaching()
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.windows.storage.pickers.folderpicker.pickmultiplefoldersasync)
+    public func pickMultipleFoldersAsync() throws -> WindowsFoundation.AnyIAsyncOperation<WindowsFoundation.AnyIVectorView<PickFolderResult?>?>! {
+        try _IFolderPicker2.PickMultipleFoldersAsync()
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.windows.storage.pickers.folderpicker.settingsidentifier)
+    public var settingsIdentifier : String {
+        get { try! _IFolderPicker2.get_SettingsIdentifier() }
+        set { try! _IFolderPicker2.put_SettingsIdentifier(newValue) }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.windows.storage.pickers.folderpicker.suggestedfolder)
+    public var suggestedFolder : String {
+        get { try! _IFolderPicker2.get_SuggestedFolder() }
+        set { try! _IFolderPicker2.put_SuggestedFolder(newValue) }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.windows.storage.pickers.folderpicker.suggestedstartfolder)
+    public var suggestedStartFolder : String {
+        get { try! _IFolderPicker2.get_SuggestedStartFolder() }
+        set { try! _IFolderPicker2.put_SuggestedStartFolder(newValue) }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.windows.storage.pickers.folderpicker.title)
+    public var title : String {
+        get { try! _IFolderPicker2.get_Title() }
+        set { try! _IFolderPicker2.put_Title(newValue) }
+    }
+
     deinit {
         _default = nil
+        _IFolderPicker2 = nil
     }
 }
 
@@ -603,6 +898,96 @@ extension __ABI_Microsoft_Windows_Storage_Pickers {
                 }
             }
             return WinAppSDK.__x_ABI_C__FIAsyncOperation_1___x_ABI_CMicrosoft__CWindows__CStorage__CPickers__CPickFolderResultWrapper.unwrapFrom(abi: operation)
+        }
+
+    }
+
+    private static let IID___x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFolderPicker2: WindowsFoundation.IID = .init(
+        Data1: 0x12647FF3, Data2: 0x8CCA, Data3: 0x5D1F, Data4: ( 0x9E,0xE4,0xEE,0x41,0x95,0xEE,0x15,0x5D ) // 12647FF3-8CCA-5D1F-9EE4-EE4195EE155D
+    ) 
+
+    public class IFolderPicker2: WindowsFoundation.IInspectable, @unchecked Sendable {
+        override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFolderPicker2 }
+
+        public func get_Title() throws -> String {
+            var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
+            _ = try perform(as: __x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFolderPicker2.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_Title(pThis, &value))
+            }
+            return .init(from: value)
+        }
+
+        public func put_Title(_ value: String) throws {
+            let _value = try! HString(value)
+            _ = try perform(as: __x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFolderPicker2.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.put_Title(pThis, _value.get()))
+            }
+        }
+
+        public func get_SettingsIdentifier() throws -> String {
+            var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
+            _ = try perform(as: __x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFolderPicker2.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_SettingsIdentifier(pThis, &value))
+            }
+            return .init(from: value)
+        }
+
+        public func put_SettingsIdentifier(_ value: String) throws {
+            let _value = try! HString(value)
+            _ = try perform(as: __x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFolderPicker2.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.put_SettingsIdentifier(pThis, _value.get()))
+            }
+        }
+
+        public func get_SuggestedFolder() throws -> String {
+            var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
+            _ = try perform(as: __x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFolderPicker2.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_SuggestedFolder(pThis, &value))
+            }
+            return .init(from: value)
+        }
+
+        public func put_SuggestedFolder(_ value: String) throws {
+            let _value = try! HString(value)
+            _ = try perform(as: __x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFolderPicker2.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.put_SuggestedFolder(pThis, _value.get()))
+            }
+        }
+
+        public func get_SuggestedStartFolder() throws -> String {
+            var value: HSTRING?
+            defer {
+                WindowsDeleteString(value)
+            }
+            _ = try perform(as: __x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFolderPicker2.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_SuggestedStartFolder(pThis, &value))
+            }
+            return .init(from: value)
+        }
+
+        public func put_SuggestedStartFolder(_ value: String) throws {
+            let _value = try! HString(value)
+            _ = try perform(as: __x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFolderPicker2.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.put_SuggestedStartFolder(pThis, _value.get()))
+            }
+        }
+
+        public func PickMultipleFoldersAsync() throws -> WindowsFoundation.AnyIAsyncOperation<WindowsFoundation.AnyIVectorView<WinAppSDK.PickFolderResult?>?>? {
+            let (operation) = try ComPtrs.initialize { operationAbi in
+                _ = try perform(as: __x_ABI_CMicrosoft_CWindows_CStorage_CPickers_CIFolderPicker2.self) { pThis in
+                    try CHECKED(pThis.pointee.lpVtbl.pointee.PickMultipleFoldersAsync(pThis, &operationAbi))
+                }
+            }
+            return WinAppSDK.__x_ABI_C__FIAsyncOperation_1___x_ABI_C__FIVectorView_1___x_ABI_CMicrosoft__CWindows__CStorage__CPickers__CPickFolderResultWrapper.unwrapFrom(abi: operation)
         }
 
     }

@@ -77,6 +77,24 @@ extension WinAppSDK.ContentSizePolicy {
 }
 extension WinAppSDK.ContentSizePolicy: @retroactive Hashable, @retroactive Codable, @retroactive @unchecked Sendable {}
 
+// MARK: - PopupAnchor
+
+/// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.content.popupanchor)
+public typealias PopupAnchor = __x_ABI_CMicrosoft_CUI_CContent_CPopupAnchor
+
+extension WinAppSDK.PopupAnchor {
+    public static var none : WinAppSDK.PopupAnchor {
+        __x_ABI_CMicrosoft_CUI_CContent_CPopupAnchor_None
+    }
+    public static var topLevelWindow : WinAppSDK.PopupAnchor {
+        __x_ABI_CMicrosoft_CUI_CContent_CPopupAnchor_TopLevelWindow
+    }
+    public static var parentIsland : WinAppSDK.PopupAnchor {
+        __x_ABI_CMicrosoft_CUI_CContent_CPopupAnchor_ParentIsland
+    }
+}
+extension WinAppSDK.PopupAnchor: @retroactive Hashable, @retroactive Codable, @retroactive @unchecked Sendable {}
+
 // MARK: - IContentSiteAutomation
 
 /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.content.icontentsiteautomation)
@@ -3793,6 +3811,19 @@ public final class DesktopPopupSiteBridge : WinRTClass, @unchecked Sendable, Win
         get { try! _default.get_WindowId() }
     }
 
+    private lazy var _IDesktopPopupSiteBridge2: __ABI_Microsoft_UI_Content.IDesktopPopupSiteBridge2! = getInterfaceForCaching()
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.content.desktoppopupsitebridge.anchoringbehavior)
+    public var anchoringBehavior : PopupAnchor {
+        get { try! _IDesktopPopupSiteBridge2.get_AnchoringBehavior() }
+        set { try! _IDesktopPopupSiteBridge2.put_AnchoringBehavior(newValue) }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.content.desktoppopupsitebridge.anchoringpixelalignment)
+    public var anchoringPixelAlignment : ContentCoordinateRoundingMode {
+        get { try! _IDesktopPopupSiteBridge2.get_AnchoringPixelAlignment() }
+        set { try! _IDesktopPopupSiteBridge2.put_AnchoringPixelAlignment(newValue) }
+    }
+
     private lazy var _IClosable: __ABI_Windows_Foundation.IClosable! = getInterfaceForCaching()
     /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.content.desktoppopupsitebridge.close)
     public func close() throws {
@@ -3921,6 +3952,7 @@ public final class DesktopPopupSiteBridge : WinRTClass, @unchecked Sendable, Win
 
     deinit {
         _default = nil
+        _IDesktopPopupSiteBridge2 = nil
         _IClosable = nil
         _IClosableNotifier = nil
         _IContentSiteAutomation = nil
@@ -4043,6 +4075,43 @@ extension __ABI_Microsoft_UI_Content {
         public func Show() throws {
             _ = try perform(as: __x_ABI_CMicrosoft_CUI_CContent_CIDesktopPopupSiteBridge.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.Show(pThis))
+            }
+        }
+
+    }
+
+    private static let IID___x_ABI_CMicrosoft_CUI_CContent_CIDesktopPopupSiteBridge2: WindowsFoundation.IID = .init(
+        Data1: 0x4559FF0E, Data2: 0x4326, Data3: 0x5038, Data4: ( 0xB1,0x8D,0x37,0xB6,0x6B,0x24,0x2E,0xB3 ) // 4559FF0E-4326-5038-B18D-37B66B242EB3
+    ) 
+
+    public class IDesktopPopupSiteBridge2: WindowsFoundation.IInspectable, @unchecked Sendable {
+        override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CUI_CContent_CIDesktopPopupSiteBridge2 }
+
+        public func get_AnchoringBehavior() throws -> WinAppSDK.PopupAnchor {
+            var value: __x_ABI_CMicrosoft_CUI_CContent_CPopupAnchor = .init(0)
+            _ = try perform(as: __x_ABI_CMicrosoft_CUI_CContent_CIDesktopPopupSiteBridge2.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_AnchoringBehavior(pThis, &value))
+            }
+            return value
+        }
+
+        public func put_AnchoringBehavior(_ value: WinAppSDK.PopupAnchor) throws {
+            _ = try perform(as: __x_ABI_CMicrosoft_CUI_CContent_CIDesktopPopupSiteBridge2.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.put_AnchoringBehavior(pThis, value))
+            }
+        }
+
+        public func get_AnchoringPixelAlignment() throws -> WinAppSDK.ContentCoordinateRoundingMode {
+            var value: __x_ABI_CMicrosoft_CUI_CContent_CContentCoordinateRoundingMode = .init(0)
+            _ = try perform(as: __x_ABI_CMicrosoft_CUI_CContent_CIDesktopPopupSiteBridge2.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_AnchoringPixelAlignment(pThis, &value))
+            }
+            return value
+        }
+
+        public func put_AnchoringPixelAlignment(_ value: WinAppSDK.ContentCoordinateRoundingMode) throws {
+            _ = try perform(as: __x_ABI_CMicrosoft_CUI_CContent_CIDesktopPopupSiteBridge2.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.put_AnchoringPixelAlignment(pThis, value))
             }
         }
 
