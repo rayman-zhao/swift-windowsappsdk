@@ -31,14 +31,20 @@ public class WindowsAppRuntimeInitializer {
     private lazy var bootstrapperDll: HMODULE = {
         // SwiftBuild (Swift 6.4+ default engine) stages dependency-target resources
         // as `<package>_<target>.bundle`; the legacy llbuild engine used `.resources`.
+        // The bootstrap DLL must match the process's architecture, so each one has its own folder.
+        #if arch(arm64)
+        let arch = "arm64"
+        #else
+        let arch = "x64"
+        #endif
         guard let url = Bundle.main.url(
             forResource: "Microsoft.WindowsAppRuntime.Bootstrap",
             withExtension: ".dll",
-            subdirectory: "swift-windowsappsdk_CWinAppSDK.bundle")
+            subdirectory: "swift-windowsappsdk_CWinAppSDK.bundle/\(arch)")
             ?? Bundle.main.url(
                 forResource: "Microsoft.WindowsAppRuntime.Bootstrap",
                 withExtension: ".dll",
-                subdirectory: "swift-windowsappsdk_CWinAppSDK.resources") else {
+                subdirectory: "swift-windowsappsdk_CWinAppSDK.resources/\(arch)") else {
             preconditionFailure("Microsoft.WindowsAppRuntime.Bootstrap.dll not found!")
         }
         let path = url.withUnsafeFileSystemRepresentation { String(cString: $0!) }

@@ -156,20 +156,22 @@ function Copy-PackageAssets {
     $ProjectName = $Projections.Project
     $ProjectDir = Join-Path $PSScriptRoot "Sources\C$ProjectName\nuget"
 
-    # copy dlls from runtimes\win-<arch>\native to vendor\bin
+    # copy dlls from runtimes\win-<arch>\native to vendor\bin\<arch>, for every architecture the app may run on
     # (the bootstrap DLLs ship in the WindowsAppSDK.Foundation package, not Runtime)
     $FoundationPackage = $Projections.Dependencies | Where-Object { $_.Id -eq "Microsoft.WindowsAppSDK.Foundation" }
     $FoundationDir = Join-Path $PackagesDir "$($FoundationPackage.Id).$($FoundationPackage.Version)"
-    $PackagesRuntimeDir = Join-Path $FoundationDir "runtimes\win-$Arch\native"
-    $PackagesBinaries = Get-ChildItem -Path $PackagesRuntimeDir -Filter *.dll -Recurse
+    foreach ($BinaryArch in @("x64", "arm64")) {
+        $PackagesRuntimeDir = Join-Path $FoundationDir "runtimes\win-$BinaryArch\native"
+        $PackagesBinaries = Get-ChildItem -Path $PackagesRuntimeDir -Filter *.dll -Recurse
 
-    $ProjectBinaryDir = Join-Path $ProjectDir "bin"
-    if (-not (Test-Path $ProjectBinaryDir)) {
-        New-Item -Path $ProjectBinaryDir -ItemType Directory -Force | Out-Null
-    }
+        $ProjectBinaryDir = Join-Path $ProjectDir "bin\$BinaryArch"
+        if (-not (Test-Path $ProjectBinaryDir)) {
+            New-Item -Path $ProjectBinaryDir -ItemType Directory -Force | Out-Null
+        }
 
-    $PackagesBinaries | ForEach-Object {
-        Copy-Item -Path $_.FullName -Destination $ProjectBinaryDir -Force
+        $PackagesBinaries | ForEach-Object {
+            Copy-Item -Path $_.FullName -Destination $ProjectBinaryDir -Force
+        }
     }
 
     # copy headers from include to vendor\include
