@@ -31,6 +31,9 @@
     "Microsoft.Windows.ApplicationModel.WindowsAppRuntime",
     "Microsoft.Windows.AppLifecycle.ActivationRegistrationManager",
     "Microsoft.Windows.AppLifecycle.AppInstance",
+    "Microsoft.Windows.AppNotifications",
+    "Microsoft.Windows.AppNotifications.Builder",
+    "Microsoft.Windows.BadgeNotifications",
     "Microsoft.Windows.Storage.Pickers"
   ],
   "exclude": [
