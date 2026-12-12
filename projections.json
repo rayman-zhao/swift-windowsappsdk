@@ -16,6 +16,7 @@
     "Microsoft.UI.Colors",
     "Microsoft.UI.Composition",
     "Microsoft.UI.Composition.Interactions",
+    "Microsoft.UI.Composition.Scenes",
     "Microsoft.UI.Composition.SpringVector3NaturalMotionAnimation",
     "Microsoft.UI.Composition.SystemBackdrops",
     "Microsoft.UI.Content.DesktopChildSiteBridge",

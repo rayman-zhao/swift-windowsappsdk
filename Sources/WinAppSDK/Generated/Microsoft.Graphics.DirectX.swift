@@ -400,3 +400,30 @@ extension WinAppSDK.DirectXPixelFormat {
 }
 extension WinAppSDK.DirectXPixelFormat: @retroactive Hashable, @retroactive Codable, @retroactive @unchecked Sendable {}
 
+// MARK: - DirectXPrimitiveTopology
+
+/// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.graphics.directx.directxprimitivetopology)
+public typealias DirectXPrimitiveTopology = __x_ABI_CMicrosoft_CGraphics_CDirectX_CDirectXPrimitiveTopology
+
+extension WinAppSDK.DirectXPrimitiveTopology {
+    public static var undefined : WinAppSDK.DirectXPrimitiveTopology {
+        __x_ABI_CMicrosoft_CGraphics_CDirectX_CDirectXPrimitiveTopology_Undefined
+    }
+    public static var pointList : WinAppSDK.DirectXPrimitiveTopology {
+        __x_ABI_CMicrosoft_CGraphics_CDirectX_CDirectXPrimitiveTopology_PointList
+    }
+    public static var lineList : WinAppSDK.DirectXPrimitiveTopology {
+        __x_ABI_CMicrosoft_CGraphics_CDirectX_CDirectXPrimitiveTopology_LineList
+    }
+    public static var lineStrip : WinAppSDK.DirectXPrimitiveTopology {
+        __x_ABI_CMicrosoft_CGraphics_CDirectX_CDirectXPrimitiveTopology_LineStrip
+    }
+    public static var triangleList : WinAppSDK.DirectXPrimitiveTopology {
+        __x_ABI_CMicrosoft_CGraphics_CDirectX_CDirectXPrimitiveTopology_TriangleList
+    }
+    public static var triangleStrip : WinAppSDK.DirectXPrimitiveTopology {
+        __x_ABI_CMicrosoft_CGraphics_CDirectX_CDirectXPrimitiveTopology_TriangleStrip
+    }
+}
+extension WinAppSDK.DirectXPrimitiveTopology: @retroactive Hashable, @retroactive Codable, @retroactive @unchecked Sendable {}
+
