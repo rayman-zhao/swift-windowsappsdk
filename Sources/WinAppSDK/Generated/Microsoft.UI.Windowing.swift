@@ -26,6 +26,24 @@ extension WinAppSDK.AppWindowPresenterKind {
 }
 extension WinAppSDK.AppWindowPresenterKind: @retroactive Hashable, @retroactive Codable, @retroactive @unchecked Sendable {}
 
+// MARK: - CompactOverlaySize
+
+/// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.windowing.compactoverlaysize)
+public typealias CompactOverlaySize = __x_ABI_CMicrosoft_CUI_CWindowing_CCompactOverlaySize
+
+extension WinAppSDK.CompactOverlaySize {
+    public static var small : WinAppSDK.CompactOverlaySize {
+        __x_ABI_CMicrosoft_CUI_CWindowing_CCompactOverlaySize_Small
+    }
+    public static var medium : WinAppSDK.CompactOverlaySize {
+        __x_ABI_CMicrosoft_CUI_CWindowing_CCompactOverlaySize_Medium
+    }
+    public static var large : WinAppSDK.CompactOverlaySize {
+        __x_ABI_CMicrosoft_CUI_CWindowing_CCompactOverlaySize_Large
+    }
+}
+extension WinAppSDK.CompactOverlaySize: @retroactive Hashable, @retroactive Codable, @retroactive @unchecked Sendable {}
+
 // MARK: - DisplayAreaFallback
 
 /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.windowing.displayareafallback)
@@ -1693,6 +1711,108 @@ extension __ABI_Microsoft_UI_Windowing {
                 try CHECKED(pThis.pointee.lpVtbl.pointee.IsCustomizationSupported(pThis, &result))
             }
             return .init(from: result)
+        }
+
+    }
+
+}
+// MARK: - CompactOverlayPresenter
+
+/// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.windowing.compactoverlaypresenter)
+public final class CompactOverlayPresenter : WinAppSDK.AppWindowPresenter, @unchecked Sendable {
+    private typealias SwiftABI = __ABI_Microsoft_UI_Windowing.ICompactOverlayPresenter
+    private typealias CABI = __x_ABI_CMicrosoft_CUI_CWindowing_CICompactOverlayPresenter
+    private lazy var _default: SwiftABI! = getInterfaceForCaching()
+    @_spi(WinRTInternal)
+    override public func _getABI<T>() -> UnsafeMutablePointer<T>? {
+        if T.self == CABI.self {
+            return RawPointer(_default)
+        }
+        return super._getABI()
+    }
+
+    @_spi(WinRTInternal)
+    override public init(fromAbi: WindowsFoundation.IInspectable) {
+        super.init(fromAbi: fromAbi)
+    }
+
+    private static let _ICompactOverlayPresenterStatics: __ABI_Microsoft_UI_Windowing.ICompactOverlayPresenterStatics = try! RoGetActivationFactory("Microsoft.UI.Windowing.CompactOverlayPresenter")
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.windowing.compactoverlaypresenter.create)
+    public static func create() throws -> CompactOverlayPresenter! {
+        return try _ICompactOverlayPresenterStatics.Create()
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.windowing.compactoverlaypresenter.initialsize)
+    public var initialSize : CompactOverlaySize {
+        get { try! _default.get_InitialSize() }
+        set { try! _default.put_InitialSize(newValue) }
+    }
+
+    deinit {
+        _default = nil
+    }
+}
+
+// MARK: - CompactOverlayPresenter Internals
+
+@_spi(WinRTInternal)
+extension __IMPL_Microsoft_UI_Windowing {
+    public enum CompactOverlayPresenterBridge: AbiBridge {
+        public typealias SwiftProjection = CompactOverlayPresenter
+        public typealias CABI = __x_ABI_CMicrosoft_CUI_CWindowing_CICompactOverlayPresenter
+        public static func from(abi: consuming ComPtr<__x_ABI_CMicrosoft_CUI_CWindowing_CICompactOverlayPresenter>?) -> CompactOverlayPresenter? {
+            guard let abi = abi else { return nil }
+            return .init(fromAbi: WindowsFoundation.IInspectable(abi))
+        }
+    }
+
+}
+@_spi(WinRTInternal)
+public class CompactOverlayPresenterMaker: MakeFromAbi {
+    public typealias SwiftType = CompactOverlayPresenter
+    public static func from(abi: WindowsFoundation.IInspectable) -> SwiftType {
+        return CompactOverlayPresenter(fromAbi: abi)
+    }
+}
+@_spi(WinRTInternal)
+extension __ABI_Microsoft_UI_Windowing {
+    private static let IID___x_ABI_CMicrosoft_CUI_CWindowing_CICompactOverlayPresenter: WindowsFoundation.IID = .init(
+        Data1: 0xEFEB0812, Data2: 0x6FC7, Data3: 0x5B7D, Data4: ( 0xBD,0x92,0xCC,0x8F,0x9A,0x64,0x54,0xC9 ) // EFEB0812-6FC7-5B7D-BD92-CC8F9A6454C9
+    ) 
+
+    public class ICompactOverlayPresenter: WindowsFoundation.IInspectable, @unchecked Sendable {
+        override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CUI_CWindowing_CICompactOverlayPresenter }
+
+        public func get_InitialSize() throws -> WinAppSDK.CompactOverlaySize {
+            var value: __x_ABI_CMicrosoft_CUI_CWindowing_CCompactOverlaySize = .init(0)
+            _ = try perform(as: __x_ABI_CMicrosoft_CUI_CWindowing_CICompactOverlayPresenter.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_InitialSize(pThis, &value))
+            }
+            return value
+        }
+
+        public func put_InitialSize(_ value: WinAppSDK.CompactOverlaySize) throws {
+            _ = try perform(as: __x_ABI_CMicrosoft_CUI_CWindowing_CICompactOverlayPresenter.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.put_InitialSize(pThis, value))
+            }
+        }
+
+    }
+
+    private static let IID___x_ABI_CMicrosoft_CUI_CWindowing_CICompactOverlayPresenterStatics: WindowsFoundation.IID = .init(
+        Data1: 0xEAB93186, Data2: 0x4F6A, Data3: 0x52F9, Data4: ( 0x8C,0x03,0xDA,0x57,0xA1,0x52,0x2F,0x6E ) // EAB93186-4F6A-52F9-8C03-DA57A1522F6E
+    ) 
+
+    public class ICompactOverlayPresenterStatics: WindowsFoundation.IInspectable, @unchecked Sendable {
+        override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CUI_CWindowing_CICompactOverlayPresenterStatics }
+
+        public func Create() throws -> WinAppSDK.CompactOverlayPresenter? {
+            let (result) = try ComPtrs.initialize { resultAbi in
+                _ = try perform(as: __x_ABI_CMicrosoft_CUI_CWindowing_CICompactOverlayPresenterStatics.self) { pThis in
+                    try CHECKED(pThis.pointee.lpVtbl.pointee.Create(pThis, &resultAbi))
+                }
+            }
+            return __IMPL_Microsoft_UI_Windowing.CompactOverlayPresenterBridge.from(abi: result)
         }
 
     }
