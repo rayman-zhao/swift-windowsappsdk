@@ -4925,6 +4925,217 @@ public class ITextSelectionMaker: MakeFromAbi {
         return __IMPL_Microsoft_UI_Text.ITextSelectionBridge.from(abi: RawPointer(swiftAbi))!
     }
 }
+// MARK: - FontWeights
+
+/// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.fontweights)
+public final class FontWeights : WinRTClass, @unchecked Sendable {
+    private typealias SwiftABI = __ABI_Microsoft_UI_Text.IFontWeights
+    private typealias CABI = __x_ABI_CMicrosoft_CUI_CText_CIFontWeights
+    private lazy var _default: SwiftABI! = getInterfaceForCaching()
+    @_spi(WinRTInternal)
+    override public func _getABI<T>() -> UnsafeMutablePointer<T>? {
+        if T.self == CABI.self {
+            return RawPointer(_default)
+        }
+        return super._getABI()
+    }
+
+    @_spi(WinRTInternal)
+    public init(fromAbi: WindowsFoundation.IInspectable) {
+        super.init(fromAbi)
+    }
+
+    private static let _IFontWeightsStatics: __ABI_Microsoft_UI_Text.IFontWeightsStatics = try! RoGetActivationFactory("Microsoft.UI.Text.FontWeights")
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.fontweights.black)
+    public static var black : UWP.FontWeight {
+        get { try! _IFontWeightsStatics.get_Black() }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.fontweights.bold)
+    public static var bold : UWP.FontWeight {
+        get { try! _IFontWeightsStatics.get_Bold() }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.fontweights.extrablack)
+    public static var extraBlack : UWP.FontWeight {
+        get { try! _IFontWeightsStatics.get_ExtraBlack() }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.fontweights.extrabold)
+    public static var extraBold : UWP.FontWeight {
+        get { try! _IFontWeightsStatics.get_ExtraBold() }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.fontweights.extralight)
+    public static var extraLight : UWP.FontWeight {
+        get { try! _IFontWeightsStatics.get_ExtraLight() }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.fontweights.light)
+    public static var light : UWP.FontWeight {
+        get { try! _IFontWeightsStatics.get_Light() }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.fontweights.medium)
+    public static var medium : UWP.FontWeight {
+        get { try! _IFontWeightsStatics.get_Medium() }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.fontweights.normal)
+    public static var normal : UWP.FontWeight {
+        get { try! _IFontWeightsStatics.get_Normal() }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.fontweights.semibold)
+    public static var semiBold : UWP.FontWeight {
+        get { try! _IFontWeightsStatics.get_SemiBold() }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.fontweights.semilight)
+    public static var semiLight : UWP.FontWeight {
+        get { try! _IFontWeightsStatics.get_SemiLight() }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.fontweights.thin)
+    public static var thin : UWP.FontWeight {
+        get { try! _IFontWeightsStatics.get_Thin() }
+    }
+
+    deinit {
+        _default = nil
+    }
+}
+
+// MARK: - FontWeights Internals
+
+@_spi(WinRTInternal)
+extension __IMPL_Microsoft_UI_Text {
+    public enum FontWeightsBridge: AbiBridge {
+        public typealias SwiftProjection = FontWeights
+        public typealias CABI = __x_ABI_CMicrosoft_CUI_CText_CIFontWeights
+        public static func from(abi: consuming ComPtr<__x_ABI_CMicrosoft_CUI_CText_CIFontWeights>?) -> FontWeights? {
+            guard let abi = abi else { return nil }
+            return .init(fromAbi: WindowsFoundation.IInspectable(abi))
+        }
+    }
+
+}
+@_spi(WinRTInternal)
+public class FontWeightsMaker: MakeFromAbi {
+    public typealias SwiftType = FontWeights
+    public static func from(abi: WindowsFoundation.IInspectable) -> SwiftType {
+        return FontWeights(fromAbi: abi)
+    }
+}
+@_spi(WinRTInternal)
+extension __ABI_Microsoft_UI_Text {
+    private static let IID___x_ABI_CMicrosoft_CUI_CText_CIFontWeights: WindowsFoundation.IID = .init(
+        Data1: 0x386CD040, Data2: 0x5404, Data3: 0x5A8D, Data4: ( 0x8B,0xC7,0x2C,0xA9,0x89,0xF5,0xC0,0x65 ) // 386CD040-5404-5A8D-8BC7-2CA989F5C065
+    ) 
+
+    public class IFontWeights: WindowsFoundation.IInspectable, @unchecked Sendable {
+        override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CUI_CText_CIFontWeights }
+
+    }
+
+    private static let IID___x_ABI_CMicrosoft_CUI_CText_CIFontWeightsStatics: WindowsFoundation.IID = .init(
+        Data1: 0xCC390DF6, Data2: 0x76B0, Data3: 0x5807, Data4: ( 0x8B,0x9D,0xE9,0x49,0xA4,0xE6,0x23,0xAE ) // CC390DF6-76B0-5807-8B9D-E949A4E623AE
+    ) 
+
+    public class IFontWeightsStatics: WindowsFoundation.IInspectable, @unchecked Sendable {
+        override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CUI_CText_CIFontWeightsStatics }
+
+        public func get_Black() throws -> UWP.FontWeight {
+            var value: __x_ABI_CWindows_CUI_CText_CFontWeight = .init()
+            _ = try perform(as: __x_ABI_CMicrosoft_CUI_CText_CIFontWeightsStatics.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_Black(pThis, &value))
+            }
+            return .from(abi: value)
+        }
+
+        public func get_Bold() throws -> UWP.FontWeight {
+            var value: __x_ABI_CWindows_CUI_CText_CFontWeight = .init()
+            _ = try perform(as: __x_ABI_CMicrosoft_CUI_CText_CIFontWeightsStatics.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_Bold(pThis, &value))
+            }
+            return .from(abi: value)
+        }
+
+        public func get_ExtraBlack() throws -> UWP.FontWeight {
+            var value: __x_ABI_CWindows_CUI_CText_CFontWeight = .init()
+            _ = try perform(as: __x_ABI_CMicrosoft_CUI_CText_CIFontWeightsStatics.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_ExtraBlack(pThis, &value))
+            }
+            return .from(abi: value)
+        }
+
+        public func get_ExtraBold() throws -> UWP.FontWeight {
+            var value: __x_ABI_CWindows_CUI_CText_CFontWeight = .init()
+            _ = try perform(as: __x_ABI_CMicrosoft_CUI_CText_CIFontWeightsStatics.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_ExtraBold(pThis, &value))
+            }
+            return .from(abi: value)
+        }
+
+        public func get_ExtraLight() throws -> UWP.FontWeight {
+            var value: __x_ABI_CWindows_CUI_CText_CFontWeight = .init()
+            _ = try perform(as: __x_ABI_CMicrosoft_CUI_CText_CIFontWeightsStatics.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_ExtraLight(pThis, &value))
+            }
+            return .from(abi: value)
+        }
+
+        public func get_Light() throws -> UWP.FontWeight {
+            var value: __x_ABI_CWindows_CUI_CText_CFontWeight = .init()
+            _ = try perform(as: __x_ABI_CMicrosoft_CUI_CText_CIFontWeightsStatics.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_Light(pThis, &value))
+            }
+            return .from(abi: value)
+        }
+
+        public func get_Medium() throws -> UWP.FontWeight {
+            var value: __x_ABI_CWindows_CUI_CText_CFontWeight = .init()
+            _ = try perform(as: __x_ABI_CMicrosoft_CUI_CText_CIFontWeightsStatics.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_Medium(pThis, &value))
+            }
+            return .from(abi: value)
+        }
+
+        public func get_Normal() throws -> UWP.FontWeight {
+            var value: __x_ABI_CWindows_CUI_CText_CFontWeight = .init()
+            _ = try perform(as: __x_ABI_CMicrosoft_CUI_CText_CIFontWeightsStatics.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_Normal(pThis, &value))
+            }
+            return .from(abi: value)
+        }
+
+        public func get_SemiBold() throws -> UWP.FontWeight {
+            var value: __x_ABI_CWindows_CUI_CText_CFontWeight = .init()
+            _ = try perform(as: __x_ABI_CMicrosoft_CUI_CText_CIFontWeightsStatics.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_SemiBold(pThis, &value))
+            }
+            return .from(abi: value)
+        }
+
+        public func get_SemiLight() throws -> UWP.FontWeight {
+            var value: __x_ABI_CWindows_CUI_CText_CFontWeight = .init()
+            _ = try perform(as: __x_ABI_CMicrosoft_CUI_CText_CIFontWeightsStatics.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_SemiLight(pThis, &value))
+            }
+            return .from(abi: value)
+        }
+
+        public func get_Thin() throws -> UWP.FontWeight {
+            var value: __x_ABI_CWindows_CUI_CText_CFontWeight = .init()
+            _ = try perform(as: __x_ABI_CMicrosoft_CUI_CText_CIFontWeightsStatics.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_Thin(pThis, &value))
+            }
+            return .from(abi: value)
+        }
+
+    }
+
+}
 // MARK: - RichEditTextDocument
 
 /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextdocument)
@@ -5424,6 +5635,407 @@ extension __ABI_Microsoft_UI_Text {
             _ = try perform(as: __x_ABI_CMicrosoft_CUI_CText_CITextDocument2.self) { pThis in
                 try CHECKED(pThis.pointee.lpVtbl.pointee.SetMathML(pThis, _value.get()))
             }
+        }
+
+    }
+
+}
+// MARK: - RichEditTextRange
+
+/// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange)
+public final class RichEditTextRange : WinRTClass, @unchecked Sendable, ITextRange {
+    private typealias SwiftABI = __ABI_Microsoft_UI_Text.ITextRange
+    private typealias CABI = __x_ABI_CMicrosoft_CUI_CText_CITextRange
+    private lazy var _default: SwiftABI! = getInterfaceForCaching()
+    @_spi(WinRTInternal)
+    override public func _getABI<T>() -> UnsafeMutablePointer<T>? {
+        if T.self == CABI.self {
+            return RawPointer(_default)
+        }
+        return super._getABI()
+    }
+
+    @_spi(WinRTInternal)
+    public init(fromAbi: WindowsFoundation.IInspectable) {
+        super.init(fromAbi)
+    }
+
+    override public func queryInterface(_ iid: WindowsFoundation.IID) -> IUnknownRef? {
+        return super.queryInterface(iid)
+    }
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.canpaste)
+    public func canPaste(_ format: Int32) throws -> Bool {
+        try _default.CanPaste(format)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.changecase)
+    public func changeCase(_ value: LetterCase) throws {
+        try _default.ChangeCase(value)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.collapse)
+    public func collapse(_ value: Bool) throws {
+        try _default.Collapse(value)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.copy)
+    public func copy() throws {
+        try _default.Copy()
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.cut)
+    public func cut() throws {
+        try _default.Cut()
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.delete)
+    public func delete(_ unit: TextRangeUnit, _ count: Int32) throws -> Int32 {
+        try _default.Delete(unit, count)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.endof)
+    public func endOf(_ unit: TextRangeUnit, _ extend: Bool) throws -> Int32 {
+        try _default.EndOf(unit, extend)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.expand)
+    public func expand(_ unit: TextRangeUnit) throws -> Int32 {
+        try _default.Expand(unit)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.findtext)
+    public func findText(_ value: String, _ scanLength: Int32, _ options: FindOptions) throws -> Int32 {
+        try _default.FindText(value, scanLength, options)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.getcharacterutf32)
+    public func getCharacterUtf32(_ value: inout UInt32, _ offset: Int32) throws {
+        try _default.GetCharacterUtf32(&value, offset)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.getclone)
+    public func getClone() throws -> AnyITextRange! {
+        try _default.GetClone()
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.getindex)
+    public func getIndex(_ unit: TextRangeUnit) throws -> Int32 {
+        try _default.GetIndex(unit)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.getpoint)
+    public func getPoint(_ horizontalAlign: HorizontalCharacterAlignment, _ verticalAlign: VerticalCharacterAlignment, _ options: PointOptions, _ point: inout WindowsFoundation.Point) throws {
+        try _default.GetPoint(horizontalAlign, verticalAlign, options, &point)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.getrect)
+    public func getRect(_ options: PointOptions, _ rect: inout WindowsFoundation.Rect, _ hit: inout Int32) throws {
+        try _default.GetRect(options, &rect, &hit)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.gettext)
+    public func getText(_ options: TextGetOptions, _ value: inout String) throws {
+        try _default.GetText(options, &value)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.gettextviastream)
+    public func getTextViaStream(_ options: TextGetOptions, _ value: UWP.AnyIRandomAccessStream!) throws {
+        try _default.GetTextViaStream(options, value)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.inrange)
+    public func inRange(_ range: AnyITextRange!) throws -> Bool {
+        try _default.InRange(range)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.insertimage)
+    public func insertImage(_ width: Int32, _ height: Int32, _ ascent: Int32, _ verticalAlign: VerticalCharacterAlignment, _ alternateText: String, _ value: UWP.AnyIRandomAccessStream!) throws {
+        try _default.InsertImage(width, height, ascent, verticalAlign, alternateText, value)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.instory)
+    public func inStory(_ range: AnyITextRange!) throws -> Bool {
+        try _default.InStory(range)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.isequal)
+    public func isEqual(_ range: AnyITextRange!) throws -> Bool {
+        try _default.IsEqual(range)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.move)
+    public func move(_ unit: TextRangeUnit, _ count: Int32) throws -> Int32 {
+        try _default.Move(unit, count)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.moveend)
+    public func moveEnd(_ unit: TextRangeUnit, _ count: Int32) throws -> Int32 {
+        try _default.MoveEnd(unit, count)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.movestart)
+    public func moveStart(_ unit: TextRangeUnit, _ count: Int32) throws -> Int32 {
+        try _default.MoveStart(unit, count)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.paste)
+    public func paste(_ format: Int32) throws {
+        try _default.Paste(format)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.scrollintoview)
+    public func scrollIntoView(_ value: PointOptions) throws {
+        try _default.ScrollIntoView(value)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.matchselection)
+    public func matchSelection() throws {
+        try _default.MatchSelection()
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.setindex)
+    public func setIndex(_ unit: TextRangeUnit, _ index: Int32, _ extend: Bool) throws {
+        try _default.SetIndex(unit, index, extend)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.setpoint)
+    public func setPoint(_ point: WindowsFoundation.Point, _ options: PointOptions, _ extend: Bool) throws {
+        try _default.SetPoint(point, options, extend)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.setrange)
+    public func setRange(_ startPosition: Int32, _ endPosition: Int32) throws {
+        try _default.SetRange(startPosition, endPosition)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.settext)
+    public func setText(_ options: TextSetOptions, _ value: String) throws {
+        try _default.SetText(options, value)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.settextviastream)
+    public func setTextViaStream(_ options: TextSetOptions, _ value: UWP.AnyIRandomAccessStream!) throws {
+        try _default.SetTextViaStream(options, value)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.startof)
+    public func startOf(_ unit: TextRangeUnit, _ extend: Bool) throws -> Int32 {
+        try _default.StartOf(unit, extend)
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.character)
+    public var character : Character {
+        get { try! _default.get_Character() }
+        set { try! _default.put_Character(newValue) }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.characterformat)
+    public var characterFormat : AnyITextCharacterFormat! {
+        get { try! _default.get_CharacterFormat() }
+        set { try! _default.put_CharacterFormat(newValue) }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.endposition)
+    public var endPosition : Int32 {
+        get { try! _default.get_EndPosition() }
+        set { try! _default.put_EndPosition(newValue) }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.formattedtext)
+    public var formattedText : AnyITextRange! {
+        get { try! _default.get_FormattedText() }
+        set { try! _default.put_FormattedText(newValue) }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.gravity)
+    public var gravity : RangeGravity {
+        get { try! _default.get_Gravity() }
+        set { try! _default.put_Gravity(newValue) }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.length)
+    public var length : Int32 {
+        get { try! _default.get_Length() }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.link)
+    public var link : String {
+        get { try! _default.get_Link() }
+        set { try! _default.put_Link(newValue) }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.paragraphformat)
+    public var paragraphFormat : AnyITextParagraphFormat! {
+        get { try! _default.get_ParagraphFormat() }
+        set { try! _default.put_ParagraphFormat(newValue) }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.startposition)
+    public var startPosition : Int32 {
+        get { try! _default.get_StartPosition() }
+        set { try! _default.put_StartPosition(newValue) }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.storylength)
+    public var storyLength : Int32 {
+        get { try! _default.get_StoryLength() }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.richedittextrange.text)
+    public var text : String {
+        get { try! _default.get_Text() }
+        set { try! _default.put_Text(newValue) }
+    }
+
+    deinit {
+        _default = nil
+    }
+}
+
+// MARK: - RichEditTextRange Internals
+
+@_spi(WinRTInternal)
+extension __IMPL_Microsoft_UI_Text {
+    public enum RichEditTextRangeBridge: AbiBridge {
+        public typealias SwiftProjection = RichEditTextRange
+        public typealias CABI = __x_ABI_CMicrosoft_CUI_CText_CITextRange
+        public static func from(abi: consuming ComPtr<__x_ABI_CMicrosoft_CUI_CText_CITextRange>?) -> RichEditTextRange? {
+            guard let abi = abi else { return nil }
+            return .init(fromAbi: WindowsFoundation.IInspectable(abi))
+        }
+    }
+
+}
+@_spi(WinRTInternal)
+public class RichEditTextRangeMaker: MakeFromAbi {
+    public typealias SwiftType = RichEditTextRange
+    public static func from(abi: WindowsFoundation.IInspectable) -> SwiftType {
+        return RichEditTextRange(fromAbi: abi)
+    }
+}
+@_spi(WinRTInternal)
+extension __ABI_Microsoft_UI_Text {
+}
+// MARK: - TextConstants
+
+/// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.textconstants)
+public final class TextConstants {
+    private static let _ITextConstantsStatics: __ABI_Microsoft_UI_Text.ITextConstantsStatics = try! RoGetActivationFactory("Microsoft.UI.Text.TextConstants")
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.textconstants.autocolor)
+    public static var autoColor : UWP.Color {
+        get { try! _ITextConstantsStatics.get_AutoColor() }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.textconstants.maxunitcount)
+    public static var maxUnitCount : Int32 {
+        get { try! _ITextConstantsStatics.get_MaxUnitCount() }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.textconstants.minunitcount)
+    public static var minUnitCount : Int32 {
+        get { try! _ITextConstantsStatics.get_MinUnitCount() }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.textconstants.undefinedcolor)
+    public static var undefinedColor : UWP.Color {
+        get { try! _ITextConstantsStatics.get_UndefinedColor() }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.textconstants.undefinedfloatvalue)
+    public static var undefinedFloatValue : Float {
+        get { try! _ITextConstantsStatics.get_UndefinedFloatValue() }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.textconstants.undefinedfontstretch)
+    public static var undefinedFontStretch : UWP.FontStretch {
+        get { try! _ITextConstantsStatics.get_UndefinedFontStretch() }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.textconstants.undefinedfontstyle)
+    public static var undefinedFontStyle : UWP.FontStyle {
+        get { try! _ITextConstantsStatics.get_UndefinedFontStyle() }
+    }
+
+    /// [Open Microsoft documentation](https://learn.microsoft.com/windows/windows-app-sdk/api/winrt/microsoft.ui.text.textconstants.undefinedint32value)
+    public static var undefinedInt32Value : Int32 {
+        get { try! _ITextConstantsStatics.get_UndefinedInt32Value() }
+    }
+
+}
+
+// MARK: - TextConstants Internals
+
+@_spi(WinRTInternal)
+extension __ABI_Microsoft_UI_Text {
+    private static let IID___x_ABI_CMicrosoft_CUI_CText_CITextConstantsStatics: WindowsFoundation.IID = .init(
+        Data1: 0xCD353B3C, Data2: 0xAF63, Data3: 0x5CFB, Data4: ( 0x91,0x8C,0x0F,0x9C,0x89,0x31,0xA1,0x61 ) // CD353B3C-AF63-5CFB-918C-0F9C8931A161
+    ) 
+
+    public class ITextConstantsStatics: WindowsFoundation.IInspectable, @unchecked Sendable {
+        override public class var IID: WindowsFoundation.IID { IID___x_ABI_CMicrosoft_CUI_CText_CITextConstantsStatics }
+
+        public func get_AutoColor() throws -> UWP.Color {
+            var value: __x_ABI_CWindows_CUI_CColor = .init()
+            _ = try perform(as: __x_ABI_CMicrosoft_CUI_CText_CITextConstantsStatics.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_AutoColor(pThis, &value))
+            }
+            return .from(abi: value)
+        }
+
+        public func get_MinUnitCount() throws -> Int32 {
+            var value: INT32 = 0
+            _ = try perform(as: __x_ABI_CMicrosoft_CUI_CText_CITextConstantsStatics.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_MinUnitCount(pThis, &value))
+            }
+            return value
+        }
+
+        public func get_MaxUnitCount() throws -> Int32 {
+            var value: INT32 = 0
+            _ = try perform(as: __x_ABI_CMicrosoft_CUI_CText_CITextConstantsStatics.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_MaxUnitCount(pThis, &value))
+            }
+            return value
+        }
+
+        public func get_UndefinedColor() throws -> UWP.Color {
+            var value: __x_ABI_CWindows_CUI_CColor = .init()
+            _ = try perform(as: __x_ABI_CMicrosoft_CUI_CText_CITextConstantsStatics.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_UndefinedColor(pThis, &value))
+            }
+            return .from(abi: value)
+        }
+
+        public func get_UndefinedFloatValue() throws -> Float {
+            var value: FLOAT = 0.0
+            _ = try perform(as: __x_ABI_CMicrosoft_CUI_CText_CITextConstantsStatics.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_UndefinedFloatValue(pThis, &value))
+            }
+            return value
+        }
+
+        public func get_UndefinedInt32Value() throws -> Int32 {
+            var value: INT32 = 0
+            _ = try perform(as: __x_ABI_CMicrosoft_CUI_CText_CITextConstantsStatics.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_UndefinedInt32Value(pThis, &value))
+            }
+            return value
+        }
+
+        public func get_UndefinedFontStretch() throws -> UWP.FontStretch {
+            var value: __x_ABI_CWindows_CUI_CText_CFontStretch = .init(0)
+            _ = try perform(as: __x_ABI_CMicrosoft_CUI_CText_CITextConstantsStatics.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_UndefinedFontStretch(pThis, &value))
+            }
+            return value
+        }
+
+        public func get_UndefinedFontStyle() throws -> UWP.FontStyle {
+            var value: __x_ABI_CWindows_CUI_CText_CFontStyle = .init(0)
+            _ = try perform(as: __x_ABI_CMicrosoft_CUI_CText_CITextConstantsStatics.self) { pThis in
+                try CHECKED(pThis.pointee.lpVtbl.pointee.get_UndefinedFontStyle(pThis, &value))
+            }
+            return value
         }
 
     }
